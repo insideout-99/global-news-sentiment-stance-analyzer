@@ -1,0 +1,16 @@
+streamlit
+pandas
+numpy
+plotly
+wordcloud
+matplotlib
+seaborn
+scikit-learn
+transformers
+shap
+selenium
+beautifulsoup4
+nltk
+protobuf<6
+torch
+torchvision

@@ -1,82 +1,91 @@
-# Linguistic Analysis of News Articles
+# Global News Sentiment & Stance Analyzer
 
-This project aims to analyze linguistic patterns, sentiment biases, and keyword trends in news articles from mainstream international news sources on selected global topics. It combines web scraping, data analysis, machine learning, and visualization to uncover insights about media coverage and biases.
+An interactive Streamlit dashboard for analyzing sentiment and stance patterns in international news coverage.  
+The project combines dataset exploration, visual analytics, and transformer-based zero-shot stance classification.
 
----
+## What Changed in This Version
+
+- Added a dedicated stance module (`stance_model.py`) using `facebook/bart-large-mnli`
+- Added zero-shot stance labels: `supportive`, `neutral`, `oppositional`
+- Added **Stance Distribution by Source** chart in the dashboard
+- Added model performance improvements:
+  - On-demand execution button (no auto rerun of expensive inference)
+  - Cached model loading
+  - Configurable sample size and batch size
+- Added persistence:
+  - Save stance predictions to `stance_predictions.csv`
+  - Reuse saved predictions to avoid recomputing
+  - Force recompute option when you want fresh outputs
 
 ## Project Overview
 
-This project investigates sentiment bias and keyword usage across news articles from five prominent sources (BBC, CNN, Al Jazeera, Fox, TRT) on global topics such as:
+The dashboard analyzes news data from major outlets (BBC, CNN, Al Jazeera, Fox, TRT) across topics such as:
+
 - Israel War
 - Ukraine War
 - Islamophobia
 - US Elections
 - China News
 
-The analysis spans over 5,000 scraped articles, assessing sentiment biases and extracting key insights using advanced machine learning models and visualization techniques.
+It supports both existing sentiment columns and newly computed stance predictions for source-level comparison.
 
----
+## Dashboard Features
+
+- Dataset preview with pagination
+- Overall sentiment pie chart
+- Sentiment distribution by source
+- Topics vs sources heatmap
+- Topics vs sources scatter plot
+- Region-based choropleth map
+- Word cloud from extracted keywords
+- Topic-specific sentiment chart
+- Zero-shot stance chart by source (stacked percentages)
+
+## Stance Workflow
+
+1. Enable **Zero-shot Stance** in the sidebar
+2. Set rows and batch size
+3. Click **Run stance analysis now**
+4. Optionally save predictions to `stance_predictions.csv`
+5. Reuse saved CSV on next runs, or click **Force recompute stance**
 
 ## Dataset
 
-### Sources
-- **News Outlets:** BBC, CNN, Al Jazeera, Fox, TRT  
-- **Topics:** Israel War, Ukraine War, Islamophobia, US Elections, China News  
+Main dataset columns include:
 
-### Features
-The dataset contains the following fields:
-- `Source`: The news outlet publishing the article (e.g., BBC, CNN).  
-- `Link`: The URL to the original article.  
-- `Headline`: The headline of the article.  
-- `Description`: A brief summary of the article.  
-- `Timestamp`: Publication date and time of the article.  
-- `Region`: Geographic region related to the news.  
-- `Author`: The author(s) of the article.  
-- `Article_Content`: Full text content of the article.  
-- `Sentiment_Bias`: Sentiment classification of the article, derived using fine-tuned transformer models.  
-- `Keywords`: Key terms extracted using SHAP for interpretability.
+- `Source`
+- `Link`
+- `Headline`
+- `Description`
+- `Timestamp`
+- `Region`
+- `Author`
+- `Article_Content`
+- `Sentiment_Bias`
+- `Keywords`
 
----
+Generated stance output columns:
 
-## Methodology
+- `Predicted_Stance`
+- `Stance_Confidence`
 
-1. **Web Scraping**  
-   Articles were scraped from the selected sources using **Selenium** and **BeautifulSoup**.  
+## Setup
 
-2. **Data Cleaning**  
-   The scraped data was cleaned and formatted to ensure consistency and accuracy.  
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-3. **Sentiment Bias Classification**  
-   - Fine-tuned transformer models (based on Twitter data) were used for sentiment analysis.  
-   - Sentiments were categorized as Positive, Neutral, or Negative.  
+## Tech Stack
 
-4. **Keyword Extraction**  
-   - Keywords were extracted using **SHAP** (SHapley Additive exPlanations) to understand important terms contributing to sentiment predictions.  
+- **App/UI:** `streamlit`
+- **Data:** `pandas`, `numpy`
+- **Visualization:** `plotly`, `matplotlib`, `seaborn`, `wordcloud`
+- **NLP/ML:** `transformers`, `torch`, `torchvision`, `scikit-learn`, `shap`, `nltk`
+- **Scraping:** `selenium`, `beautifulsoup4`
 
-5. **Visualization**  
-   - Various visualizations were created to analyze and present trends and biases effectively.
+## Suggested GitHub Repository Name
 
----
-
-## Visualizations
-
-The following visualizations were used to explore and present the data:
-- **Bar Charts**: Displaying sentiment bias distribution by source, topic, and region.  
-- **Pie Charts**: Representing proportions of sentiment categories (Positive, Neutral, Negative).  
-- **Line Charts**: Analyzing temporal trends in sentiment across topics.  
-- **Map Charts**: Visualizing regional coverage of news articles.  
-- **Word Clouds**: Highlighting frequent keywords for each topic and source.  
-- **Bivariate Analysis**: Exploring correlations between different dataset features.
-
----
-
-## Dependencies
-
-The project requires the following libraries and tools:
-- **Web Scraping**: `Selenium`, `BeautifulSoup4`  
-- **Data Manipulation**: `pandas`, `numpy`  
-- **Machine Learning**: `transformers`, `scikit-learn`, `SHAP`  
-- **Visualization**: `matplotlib`, `seaborn`, `wordcloud`, `plotly`  
-- **Other**: `nltk`
-
-
+`global-news-sentiment-stance-analyzer`
